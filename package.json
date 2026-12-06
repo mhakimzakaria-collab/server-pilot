@@ -1,0 +1,39 @@
+{
+  "name": "serverpilot-studio",
+  "private": true,
+  "version": "0.4.0-rc.1",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "test": "vitest run",
+    "lint": "tsc -b --noEmit",
+    "test:e2e": "node tests/e2e/desktop-e2e.mjs",
+    "test:rust": "scripts\\cargo.cmd test -j 4 --manifest-path src-tauri\\Cargo.toml",
+    "tauri:build": "scripts\\tauri-build.cmd",
+    "brand:apply": "node scripts/brand.mjs",
+    "release:validate": "node scripts/validate-release.mjs",
+    "test:connect": "node tests/e2e/connect-regression.mjs"
+  },
+  "dependencies": {
+    "@tauri-apps/api": "^2.12.4",
+    "@tauri-apps/cli": "^2.12.4",
+    "@vitejs/plugin-react": "latest",
+    "@xterm/addon-fit": "0.10.0",
+    "@xterm/xterm": "^5.5.0",
+    "jspdf": "4.2.1",
+    "jspdf-autotable": "5.0.9",
+    "react": "latest",
+    "react-dom": "latest",
+    "typescript": "latest",
+    "vite": "latest"
+  },
+  "devDependencies": {
+    "@testing-library/dom": "10.4.0",
+    "@testing-library/react": "16.3.0",
+    "@types/react": "latest",
+    "@types/react-dom": "latest",
+    "jsdom": "latest",
+    "vitest": "latest"
+  }
+}

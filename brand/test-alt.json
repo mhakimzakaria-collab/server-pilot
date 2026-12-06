@@ -1,0 +1,29 @@
+{
+  "$comment": "DISPOSABLE test brand used only to verify the rebranding pipeline (docs/BRANDING.md). Identity is identical to brand.json by design.",
+  "displayName": "Orbit Console QA",
+  "shortName": "Orbit",
+  "description": "Rebranding pipeline test build",
+  "publisher": "Orbit QA Labs",
+  "website": "",
+  "supportUrl": "",
+  "copyright": "Copyright (c) 2026 Orbit QA Labs",
+  "colors": {
+    "primary": "#2f7dff",
+    "accent": "#48d6ab"
+  },
+  "wordmark": {
+    "primary": "ORBIT",
+    "accent": "CONSOLE",
+    "tagline": "QA BUILD"
+  },
+  "icons": {
+    "directory": "src-tauri/icons",
+    "windows": "src-tauri/icons/icon.ico"
+  },
+  "identity": {
+    "bundleIdentifier": "com.serverpilot.studio",
+    "dataDirName": "ServerPilotStudio",
+    "credentialService": "ServerPilot Studio",
+    "binaryName": "serverpilot-studio"
+  }
+}

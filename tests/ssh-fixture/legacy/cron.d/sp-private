@@ -1,0 +1,2 @@
+# root-only system cron file (test only)
+0 1 * * * root /root/private.sh

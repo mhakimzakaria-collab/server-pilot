@@ -1,0 +1,4 @@
+{
+  "channel": "rc",
+  "notes": "Release channel for the next build: dev | rc | stable. Promote to stable only after the release checklist in docs/RELEASE.md passes."
+}

@@ -1,0 +1,27 @@
+# Known issues and limitations
+
+- **Human click-through not performed.** No OS-level desktop automation was available. The release build's real UI is driven end to end through the WebView2 DevTools protocol (`npm run test:e2e`, 25/25), which exercises the same DOM and backend but not physical mouse/keyboard input or visual layout review.
+- **Folder transfers** skip symlinks and special files (reported); they never follow links. Limit: 20,000 entries per folder.
+- **MSI** is built but its install was not executed (per-machine install needs UAC approval).
+- **Network loss** is detected by SSH keepalives after about 80 s (20 s interval, 3 misses; measured). Until then, commands on the dead session time out individually.
+- **Journal access** depends on the SSH user's groups. Unprivileged users may see only their own entries; the UI shows journalctl's hint text in that case.
+- **systemd fixture** runs privileged (systemd as PID 1 needs cgroup access). It is bound to 127.0.0.1 and test-only.
+- **AI assistant**: no live API call was made (no key available). Request/response handling is unit-tested.
+- **Direct DB connections** are restricted to loopback. Remote databases must go through an SSH tunnel; this is deliberate.
+- **Toolchain**: `cargo` with default parallelism intermittently fails with "only metadata stub found for `rlib` dependency `core`". Use `-j 4` (`CARGO_BUILD_JOBS=4` in `scripts\tauri-build.cmd`).
+- **Fixture DNS**: Docker's embedded DNS answers slowly on this machine. The CentOS 7 fixture sets `UseDNS no`; without it, each SSH channel took about 15s.
+- **Node 22.16** triggers engine warnings from jsdom (tests still pass).
+- **Bundle size**: the frontend chunk is about 600 kB (xterm). Acceptable for a desktop app.
+- **Release channel is rc.** 0.3.0 stays `rc` until the Docker fixture suites and the full desktop E2E pass (docs/RELEASE.md checklist).
+- **No minidumps.** WER LocalDumps is not configured; native crashes outside Rust leave only the Event Viewer entry plus the app's "unexpected termination" marker. Configure `HKLM\SOFTWARE\Microsoft\Windows\Windows Error Reporting\LocalDumps\serverpilot-studio.exe` (admin) to collect dumps.
+- **Panic hook limits.** A panic hook records but cannot recover from a non-unwinding panic or a native fault; recovery relies on all commands being async and on `rt::spawn`.
+- **Light theme** passes automated contrast checks but has not had a human visual review of every page.
+- **Rebranding** changes the program folder and Start-menu entry; uninstall the old-named program after installing a renamed build (data and credentials are shared).
+- **devsshd** (`src-tauri/examples/devsshd.rs`) is a test tool emulating dashboard output; it is not a real Linux host.
+- **Web Monitor not yet validated on a real Apache host.** Discovery, parsing and health were verified with config fixtures, a local POSIX shell and the loopback dev SSH server (Git Bash); no real CentOS 7/httpd was available (Docker blocked; production servers deliberately untouched). Real-world `ssl_access_log` formats remain unverified.
+- **Nginx worker metrics** (stub_status) are not parsed; Nginx gets log parsing, service, probe, TCP and system metrics only.
+- **Deduplication** across primary sources is best effort (logs carry no request id).
+- **copytruncate** rotation can miss lines written between the last read and the truncation; affected minutes are flagged partial.
+- **Investigation window**: IP Explorer and request filters use an in-memory ring (default 20 000 recent records); older periods have per-minute aggregates with top-200 IPs/URLs only.
+- **TCP connection counts** need `/proc/net/tcp`; not available in the Windows test shell (unit-tested with fixtures).
+- **MSI rc to final**: MSI ProductVersion 0.4.0.1 equals final 0.4.0 in the first three fields; uninstall the rc MSI before installing a final 0.4.0 MSI (NSIS is unaffected).

@@ -1,0 +1,4 @@
+*.sh text eol=lf
+*.init text eol=lf
+Dockerfile text eol=lf
+tests/ssh-fixture/** text eol=lf

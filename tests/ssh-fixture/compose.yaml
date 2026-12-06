@@ -1,0 +1,54 @@
+services:
+  openssh:
+    image: linuxserver/openssh-server:latest
+    container_name: serverpilot-ssh-fixture
+    environment:
+      PUID: "1000"
+      PGID: "1000"
+      TZ: "UTC"
+      USER_NAME: "serverpilot"
+      USER_PASSWORD: "serverpilot-test-only-password"
+      PASSWORD_ACCESS: "true"
+      SUDO_ACCESS: "false"
+      PUBLIC_KEY: ""
+    ports:
+      - "127.0.0.1:22222:2222"
+    volumes:
+      - ./state:/config
+      - ./data:/test-data
+      - ./custom-cont-init.d:/custom-cont-init.d:ro
+    restart: "no"
+  mariadb:
+    image: mariadb:10.11
+    container_name: serverpilot-mariadb-fixture
+    environment:
+      MARIADB_ROOT_PASSWORD: "serverpilot-test-only-root"
+      MARIADB_DATABASE: "spfixture"
+      MARIADB_USER: "spuser"
+      MARIADB_PASSWORD: "serverpilot-test-only-db"
+    ports:
+      - "127.0.0.1:33306:3306"
+    volumes:
+      - ./mariadb-init:/docker-entrypoint-initdb.d:ro
+    restart: "no"
+  legacy:
+    build: ./legacy
+    image: serverpilot-legacy-centos7:test
+    container_name: serverpilot-legacy-fixture
+    ports:
+      - "127.0.0.1:22223:22"
+    restart: "no"
+  modern:
+    build: ./modern
+    image: serverpilot-modern-rocky9:test
+    container_name: serverpilot-modern-fixture
+    privileged: true
+    cgroup: host
+    tmpfs:
+      - /run
+      - /tmp
+    volumes:
+      - /sys/fs/cgroup:/sys/fs/cgroup:rw
+    ports:
+      - "127.0.0.1:22224:22"
+    restart: "no"

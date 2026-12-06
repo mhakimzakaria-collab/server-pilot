@@ -1,0 +1,12 @@
+#!/bin/sh
+# chkconfig: 345 90 10
+# description: ServerPilot test-only demo service (sleep loop).
+PIDFILE=/var/run/spdemo.pid
+case "$1" in
+  start) if [ -f $PIDFILE ] && [ -d "/proc/$(cat $PIDFILE)" ]; then echo "spdemo already running"; exit 0; fi
+         nohup sh -c "while true; do sleep 60; done" </dev/null >/dev/null 2>&1 & echo $! > $PIDFILE; echo "Starting spdemo: [ OK ]";;
+  stop)  if [ -f $PIDFILE ]; then kill "$(cat $PIDFILE)" 2>/dev/null; rm -f $PIDFILE; fi; echo "Stopping spdemo: [ OK ]";;
+  restart) "$0" stop; "$0" start;;
+  status) if [ -f $PIDFILE ] && [ -d "/proc/$(cat $PIDFILE)" ]; then echo "spdemo (pid $(cat $PIDFILE)) is running..."; exit 0; else echo "spdemo is stopped"; exit 3; fi;;
+  *) echo "Usage: $0 {start|stop|restart|status}"; exit 2;;
+esac

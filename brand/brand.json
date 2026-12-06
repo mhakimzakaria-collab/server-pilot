@@ -1,0 +1,29 @@
+{
+  "$comment": "Single source of user-visible branding. Run `npm run brand:apply` after editing; `npm run release:validate` checks consistency. The `identity` block is STABLE: changing it would orphan existing profiles, credentials, settings and audit history (see docs/BRANDING.md).",
+  "displayName": "ServerPilot Studio",
+  "shortName": "ServerPilot",
+  "description": "Secure SSH, SFTP and Linux server administration for Windows",
+  "publisher": "ServerPilot Studio",
+  "website": "",
+  "supportUrl": "",
+  "copyright": "Copyright (c) 2026 ServerPilot Studio",
+  "colors": {
+    "primary": "#2f7dff",
+    "accent": "#48d6ab"
+  },
+  "wordmark": {
+    "primary": "SERVER",
+    "accent": "PILOT",
+    "tagline": "STUDIO"
+  },
+  "icons": {
+    "directory": "src-tauri/icons",
+    "windows": "src-tauri/icons/icon.ico"
+  },
+  "identity": {
+    "bundleIdentifier": "com.serverpilot.studio",
+    "dataDirName": "ServerPilotStudio",
+    "credentialService": "ServerPilot Studio",
+    "binaryName": "serverpilot-studio"
+  }
+}

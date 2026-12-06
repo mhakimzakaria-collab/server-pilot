@@ -1,0 +1,61 @@
+# Dependencies and build output
+node_modules/
+dist/
+*.tsbuildinfo
+src-tauri/target/
+src-tauri/gen/schemas/
+
+# Installers and release artifacts
+*.msi
+*.exe
+*.nsis.zip
+*.msi.zip
+*.sig
+bundle/
+
+# Secrets and key material (never commit)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.ppk
+id_rsa*
+id_ecdsa*
+id_ed25519*
+known_hosts
+authorized_keys
+credentials*.json
+
+# Local test fixture state (generated host keys, logs, pid files)
+tests/ssh-fixture/state/
+tests/ssh-fixture/data/
+
+# Runtime data, logs, exports and diagnostics
+*.log
+logs/
+*.jsonl
+*.sqlite
+*.sqlite3
+*.db
+*.dump
+*.sql.gz
+*.bak
+diagnostic-bundle*/
+*-diagnostics*.zip
+exports/
+
+# Local working folders and editor/OS files
+work/
+scratch/
+.tmp/
+.claude/settings.local.json
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.swp
+Thumbs.db
+.DS_Store
+desktop.ini

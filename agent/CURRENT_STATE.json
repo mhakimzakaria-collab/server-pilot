@@ -1,0 +1,13 @@
+{
+  "project": "ServerPilot Studio",
+  "date": "2026-11-16",
+  "version": "0.4.0-rc.1",
+  "channel": "rc",
+  "checkpoint": "phase4-web-monitor-implemented",
+  "phase4Status": "PARTIAL",
+  "phase4PartialReason": "All features implemented and verified with unit, real-shell integration and release-build E2E tests; not yet verified on a real Apache/CentOS 7 host (Docker fixtures BLOCKED_BY_ENVIRONMENT, production servers deliberately not used).",
+  "tests": { "rustNonDocker": "94/94", "rustDockerFixtures": "BLOCKED_BY_ENVIRONMENT (27)", "frontend": "43/43", "webmonE2E": "20/20", "connectRegression": "8/8", "offlineE2E": "6/6", "brandCheck": "4/4", "upgradeDataCompat": "6/6", "nsisUpgradeReal": "PASS (0.3.0 -> 0.4.0-rc.1)" },
+  "packaging": { "nsis": "built and installed over 0.3.0 on this machine", "msi": "built (ProductVersion 0.4.0.1), not executed" },
+  "blockers": ["Docker Desktop unavailable", "No authorized non-production Apache host"],
+  "nextAction": "See agent/NEXT_ACTIONS.md"
+}
